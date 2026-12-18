@@ -55,15 +55,29 @@ def validate_request(req, free_input=False):
     return optimize(payload)
 
 
+def read_model_key():
+    """Read only an explicitly configured credential file, never a guessed user path."""
+    configured = os.getenv("EVOSMASH_DS_FILE", "").strip()
+    if not configured:
+        raise RuntimeError(
+            "请将 EVOSMASH_DS_FILE 指向自己的密钥文件。"
+            "免费体验请运行 python lab.py studio --port 18185。"
+        )
+    try:
+        key = Path(configured).read_text("utf-8-sig").strip()
+    except (OSError, ValueError):
+        raise RuntimeError("无法读取 EVOSMASH_DS_FILE 指定的 UTF-8 文件，请检查路径和权限。") from None
+    if not re.fullmatch(r"sk-[a-zA-Z0-9_-]{28,120}", key):
+        raise ValueError("密钥文件格式不正确，请检查 EVOSMASH_DS_FILE 指向的文件。")
+    return key
+
+
 @contextmanager
 def bridge(max_calls=4, free_input=False):
     if (ROOT/".local"/"company-url.txt").is_file():
-        raise RuntimeError("本机付费调用已停用，请使用公司体验地址。")
+        raise RuntimeError("此工作目录已配置团队网页，本机付费调用已停用。")
     check_optimizer()
-    path = Path(os.getenv("EVOSMASH_DS_FILE", str(ROOT.parent.parent/"DeepSeek API.txt")))
-    key = path.read_text("utf-8-sig").strip()
-    if not re.fullmatch(r"sk-[a-zA-Z0-9_-]{28,120}", key):
-        raise ValueError("Invalid DeepSeek key format")
+    key = read_model_key()
     ticket = secrets.token_urlsafe(32)
     usage_file = LEDGER
     usage_file.parent.mkdir(exist_ok=True)

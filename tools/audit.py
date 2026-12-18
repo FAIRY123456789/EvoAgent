@@ -145,5 +145,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("roots", nargs="*", type=Path)
     args = parser.parse_args()
-    roots = args.roots or [LAB.parent, *(LAB.parent.parent/n for n in REFS)]
-    print(json.dumps(audit(roots), indent=2))
+    # Local compatibility checks need no upstream checkout. Only scan explicit roots.
+    print(json.dumps(audit(args.roots), indent=2))

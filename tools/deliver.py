@@ -1,4 +1,4 @@
-"""Prepare a source-only archive. Do not modify a user's repository or stage user files."""
+"""Package public source files and the five named research deliverables."""
 import hashlib
 import json
 import re
@@ -12,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 TOP = {".env.example",".gitignore",".gitattributes","README.md","demo.ps1","demo.sh","lab.py",
        "mvnw","mvnw.cmd","pom.xml","requirements.txt","EvoSmash.cmd","agent-demo.html"}
 TOP.add(".env.production.example")
+REPORTS = {"reports/market.pdf","reports/project.docx","reports/upgrade.docx",
+           "reports/market.html","reports/products.json"}
+TOP.update(REPORTS)
 FOLDERS = {".mvn","docs","fixtures","src","tests","evaluation","tools","gateway","miniprogram","deploy"}
 EXCLUDE = {"__pycache__",".pytest_cache","node_modules","project.private.config.json","local.js"}
 EXT = {".md",".json",".jsonl",".xml",".wxml",".wxss",".js",".sql",".py",".properties",".java",".txt",".html"}
@@ -30,6 +33,16 @@ def manifest():
             continue
         assert not file.is_symlink() and file.resolve().is_relative_to(ROOT)
         assert p.as_posix() in TOP or file.suffix in EXT, p
+        if p.as_posix() in REPORTS and p.suffix in {".pdf",".docx"}:
+            if p.suffix==".pdf":
+                assert file.read_bytes().startswith(b"%PDF-"), p
+            else:
+                with ZipFile(file) as doc:
+                    assert doc.testzip() is None and "word/document.xml" in doc.namelist(), p
+                    assert not any(RISK.search(doc.read(s).decode("utf8")) for s in doc.namelist()
+                                   if s.endswith((".xml",".rels"))), p
+            yield p
+            continue
         data = file.read_text("utf-8")
         if RISK.search(data):
             raise ValueError(f"Review sensitive pattern in {p}")

@@ -1,16 +1,26 @@
-# 真实 DeepSeek 轻量演示 · 2026-12-17
+# 2026 年 12 月 17 日 Java 排课实验记录
 
 [打开离线结果页](../agent-demo.html)可在本机反复查看。只用模拟任务，没有接入业务接口、真实训练记录、生产权限或线上账号。三条题均为本工程新编的演示，彼此独立，不用来判断模型效果或验证真实需求。
 
-以下是公网发布前的本机记录。当前入口、预算与访问说明请查看[团队部署](company.md)。
+本文记录早期 Java 排课实验。个性化训练网页使用另一套推荐流程，运行步骤和离线评测见[项目首页](../README.md)，服务端配置见[团队部署](company.md)。
+
+## 公开版如何运行
+
+- 只看回放时，下载 [agent-demo.html](../agent-demo.html) 后在浏览器打开，无需安装依赖。
+- 体验新版网页时，在项目根目录运行 `python -m pip install -r requirements.txt`，再运行 `python -X utf8 lab.py studio --port 18185`，访问[本机页面](http://127.0.0.1:18185/)。这条路径不调用模型。
+- 复现 Java 排课时，按首页说明准备 JDK 21 与 Python 依赖，运行 `python -X utf8 lab.py prepare` 完成构建，再执行 `python -X utf8 lab.py tasks --built`。默认使用离线替身。
+- Windows 的 [EvoSmash.cmd](../EvoSmash.cmd) 菜单 1 打开回放，菜单 5 启动规则版微信服务，菜单 7 默认启动离线网页。如果在 `.local/company-url.txt` 配置了自建团队网页的 HTTPS 地址，菜单 7 将打开该网页，请在网页内手动输入体验码。这份公开代码不附带团队地址、体验码或模型密钥。
+- 付费实验需要先把 `EVOSMASH_DS_FILE` 设为仓库外 UTF-8 密钥文件的绝对路径，文件中仅放一行密钥。未配置团队网页时可选菜单 2、3、4 分别调用模型重跑单题，或选 6 启动支持模型调用的微信排课实验。没有密钥时请选 1、5 或 7。
 
 ## 发布前的本机状态
 
 通过 winget 校验并安装 Tencent.WeixinDevTools 2.02.2612010。已核对 CLI open --project 的参数和项目目录，已用开发者工具自带 wcc、wcsc 编译三个 WXML 页面和全局 WXSS。工程使用游客 AppID、本地回环服务和项目内开关，未更改系统 PATH 或微信全局安全设置。未登录、未打开模拟器调试、未真机测试，未上传或发布。可用 `python -X utf8 tools/launcher.py --check` 检查本地前置项。
 
-选择 [EvoSmash.cmd](../EvoSmash.cmd) 的 7 直接启动[浏览器实时输入](http://127.0.0.1:18170/)，无需微信开发者工具。菜单 5 或 6 通过微信 CLI 尝试打开 [miniprogram](../miniprogram)。5 仅运行规则，6 支持自由输入，可复用 7 启动的服务。若当前 IDE 需要用户登录或允许 CLI，可直接导入项目目录。
+[微信项目](../miniprogram) 可用微信开发者工具直接导入。若需使用命令行打开，请设置 `EVOSMASH_WX_CLI` 指向本机工具的 `cli.bat`。
 
-## 自由输入实测
+## 早期网页自由输入实测
+
+以下结果来自当时的 Java 排课网页，当前个性化训练网页不会复现同一张排课草案。
 
 浏览器输入“今天只剩10分钟，明天能自己练的先挪过来，没打完的高远球下周一补。”按回车。页面显示 DeepSeek Flash 共 2 次请求、3,862 tokens、服务端耗时 3.6 秒。后退步法 3 组改在今天练 9 分钟，下周一补高远球 2 组共 8 分钟。已练 1 组、周六锁定的 3 组均保留。未点确认，已重新开始模拟。
 
@@ -30,7 +40,7 @@
 
 ## 凭据与预算
 
-1. 入口使用 Spring AI ChatModel 和 ToolCallingManager。Java 只获得一次性本机凭据。隔离工程未找到原主仓的 token_optimizer.py，新增 [本地无损压缩器](../gateway/token_optimizer.py) 在请求前核对角色、数字、时间、否定和结构。真实凭据仅由 [Python 桥接](../gateway/deepseek_demo.py) 从桌面密钥文件读取。可通过 EVOSMASH_DS_FILE 指定其他文件路径，勿把密钥本身写入项目。
-2. 仅允许官方 https://api.deepseek.com/chat/completions、deepseek-flash 和白名单中的只读工具。关闭思考、重试、重定向和外部搜索。使用 48,000 字节请求上限与 512 个输出 token 上限。旧版一次性费用上限已停用。当前全体共享每周 10 元的服务器预算。
+1. 入口使用 Spring AI ChatModel 和 ToolCallingManager。Java 只获得一次性本机凭据。[本地无损压缩器](../gateway/token_optimizer.py) 在请求前核对角色、数字、时间、否定和结构。[Python 桥接](../gateway/deepseek_demo.py) 只按 `EVOSMASH_DS_FILE` 显式配置读取凭据。请勿把密钥或个人文件路径提交到仓库。
+2. 仅允许官方 https://api.deepseek.com/chat/completions、deepseek-flash 和白名单中的只读工具。关闭思考、重试、重定向和外部搜索。使用 48,000 字节请求上限与 512 个输出 token 上限。该上限适用于 Java 排课实验。新版网页说明使用 384 个输出 token 上限。当前服务按各自的账本限制每周 10 元，独立部署之间不共享额度。
 3. 先前三题与首次冒烟共 8 次 HTTP 200，输入 13,968 个 token，其中 7,936 命中缓存，输出 585 个。按[官方价格表](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)当时查阅的高峰价保守估算，合计约 0.0171 元。该估算未含后续自由输入。实际账单以提供方为准。接入方式参考[工具调用文档](https://api-docs.deepseek.com/zh-cn/guides/tool_calls/)。
 4. 未写入 API 密钥、业务凭据、模型原文或内部推理。演示只需重跑目标任务，无需运行整套评测。关闭方式为停止服务并用不带 --deepseek 的普通 serve 命令重新启动。
