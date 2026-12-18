@@ -1,0 +1,16 @@
+{
+  "description": "独立留出数据。把下方 template 的已标注副本放进 cases，不要带入任何个人信息。每个 accepted 项是一整组同时满足的约束。日期均为上海日期。",
+  "developmentUsers": [],
+  "developmentScenes": ["公开改课示例"],
+  "template": {
+    "id": "", "userGroup": "", "sceneGroup": "", "category": "complex",
+    "snapshot": {}, "text": "", "answer": null,
+    "goldFields": null,
+    "expected": {
+      "first": "", "intent": "", "outcome": "", "questionCode": null, "shortage": 0,
+      "evidenceRefs": [], "preserve": [], "write": false,
+      "accepted": [{"targets":[],"changes":{},"daily":[]}]
+    }
+  },
+  "cases": []
+}

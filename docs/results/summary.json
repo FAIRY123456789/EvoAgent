@@ -1,0 +1,32 @@
+{
+  "R": {
+    "passed": 16,
+    "total": 16,
+    "firstSolved": 15,
+    "interactions": 17,
+    "fallback": 0,
+    "modelCalls": 0,
+    "p50": 37.86,
+    "p95": 85.48
+  },
+  "S": {
+    "passed": 16,
+    "total": 16,
+    "firstSolved": 15,
+    "interactions": 17,
+    "fallback": 1,
+    "modelCalls": 12,
+    "p50": 38.07,
+    "p95": 99.74
+  },
+  "A": {
+    "passed": 16,
+    "total": 16,
+    "firstSolved": 15,
+    "interactions": 17,
+    "fallback": 1,
+    "modelCalls": 24,
+    "p50": 38.6,
+    "p95": 66.86
+  }
+}

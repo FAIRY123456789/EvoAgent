@@ -1,0 +1,21 @@
+{
+  "fixture": "DEMO_ONLY",
+  "clock": "2026-12-17T19:00:00+08:00",
+  "zone": "Asia/Shanghai",
+  "planId": "p7",
+  "version": 3,
+  "catalogVersion": "demo-1",
+  "windows": [
+    {"day":"2026-12-17","seconds":720,"court":true,"partner":false},
+    {"day":"2026-12-18","seconds":720,"court":true,"partner":false},
+    {"day":"2026-12-19","seconds":1080,"court":true,"partner":true},
+    {"day":"2026-12-21","seconds":600,"court":true,"partner":true}
+  ],
+  "tasks": [
+    {"id":"A","day":"2026-12-17","skillId":"clear_fh","skillLevel":1,"variantId":"demo-fed","blocks":["A1","A2","A3"],"count":20,"unit":"次","secPerBlock":240,"requires":["court","partner"],"locked":false},
+    {"id":"B","day":"2026-12-18","skillId":"fw_fh_back","skillLevel":1,"variantId":"demo-solo-back","blocks":["B1","B2","B3"],"count":20,"unit":"次","secPerBlock":180,"requires":["court"],"locked":false},
+    {"id":"C","day":"2026-12-19","skillId":"fw_fh_net","skillLevel":1,"variantId":"demo-solo-net","blocks":["C1","C2","C3"],"count":20,"unit":"次","secPerBlock":200,"requires":["court"],"locked":true}
+  ],
+  "completed": [{"eventId":"e1","taskId":"A","blockId":"A1","actualCount":20,"unit":"次","verified":true}],
+  "message": "搭档先走了，我还能在场上练12分钟。明天能自己练的先挪过来，没打完的周六补，那天原来的别动。"
+}

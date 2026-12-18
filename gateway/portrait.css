@@ -1,0 +1,186 @@
+/* Athlete portrait, role picker and self-review. All selectors scoped to this dialog. */
+#evo-portrait {
+  --ep-purple:#5847c9; --ep-sub:#5d637f; --ep-line:#686a9a26;
+  --ep-edge:clamp(16px,4.5vw,26px);
+  position:fixed; inset:0; margin:auto; padding:0; outline:none;
+  width:min(calc(100vw - 36px),738px); max-width:100%;
+  max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px);
+  border:1px solid #fff; border-radius:30px; overflow:hidden;
+  color:#1d213f; font-size:14px; line-height:1.55;
+  background:radial-gradient(ellipse at 4% 44%,#e3ecffad,transparent 56%),
+    radial-gradient(ellipse at 95% 90%,#e6e0ff9e,transparent 47%),
+    linear-gradient(130deg,#fffffff7,#f8f8ffef);
+  box-shadow:0 32px 108px -25px #281e6047,0 4px 16px #322f6312;
+  -webkit-backdrop-filter:blur(32px) saturate(150%);
+  backdrop-filter:blur(32px) saturate(150%);
+  font-variant-numeric:tabular-nums;
+}
+#evo-portrait[open] { display:flex; flex-direction:column; animation:ep-arrive .32s cubic-bezier(.22,.8,.27,1) both }
+#evo-portrait::backdrop { background:#25234d33; -webkit-backdrop-filter:blur(7px); backdrop-filter:blur(7px) }
+#evo-portrait button { gap:7px; font-size:14px; font-weight:540; min-height:42px; line-height:1.4; letter-spacing:0 }
+#evo-portrait button:focus-visible,#evo-portrait input:focus-visible { outline:3px solid #9687f5; outline-offset:2px }
+#evo-portrait [inert] { opacity:.7 }
+#evo-portrait .ep-icon { width:18px; height:18px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
+#evo-portrait :is(.ep-head,.ep-who,.ep-stats,.ep-actions,.ep-line,.ep-summary,.ep-search,.ep-first,.ep-slider) { display:flex; align-items:center }
+#evo-portrait .ep-head { flex:none; gap:10px; padding:15px var(--ep-edge) 10px }
+#evo-portrait .ep-head h2 { font-size:20px; font-weight:640; letter-spacing:-.035em }
+#evo-portrait .ep-round { border-radius:50%; width:42px; background:#7472bb10; color:#474d6b }
+#evo-portrait .ep-round:last-child { margin-left:auto }
+#evo-portrait .ep-round:hover { background:#dbddfb }
+#evo-portrait .ep-body { min-height:0; padding:4px var(--ep-edge) 12px; overflow:auto; scrollbar-width:thin; overscroll-behavior:contain }
+#evo-portrait .ep-who { gap:12px; margin:1px 0 14px }
+#evo-portrait .ep-avatar {
+  position:relative; flex:none; display:grid; place-items:center; width:50px; height:50px;
+  color:white; font-size:21px; font-weight:600; border-radius:50%; overflow:hidden;
+  background:linear-gradient(133deg,hsl(var(--ep-h) 84% 74%),hsl(calc(var(--ep-h) + 13) 60% 45%));
+  box-shadow:inset 1px 2px 3px #ffffff66,0 0 0 2px #fff,0 4px 13px #5d51b02b
+}
+#evo-portrait .ep-avatar::after { content:""; position:absolute; width:120%; height:80%; border:1px solid #ffffff54; border-radius:50%; bottom:-55%; rotate:-26deg; background:#ffffff25 }
+#evo-portrait .ep-identity { flex:1; min-width:0 }
+#evo-portrait .ep-line { gap:7px; font-size:15px }
+#evo-portrait .ep-name { font-size:18px; font-weight:620 }
+#evo-portrait .ep-rank { color:#5342bd; font-size:12px; font-weight:650; background:#e9e5ff; line-height:1.6; padding:0 7px; border-radius:7px }
+#evo-portrait .ep-muted { color:var(--ep-sub); font-size:13px; white-space:normal }
+#evo-portrait :is(.ep-switch,.ep-alt,.ep-main) { flex:none; padding:0 19px; border-radius:28px; border:1px solid var(--ep-line); background:#ffffffc4; color:#373c63 }
+#evo-portrait .ep-switch { color:var(--ep-purple); font-size:13px; padding:0 13px }
+#evo-portrait :is(.ep-switch,.ep-alt):hover { background:white; border-color:#aaa4ed }
+#evo-portrait .ep-overview { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:center; gap:24px }
+#evo-portrait .ep-viz { min-width:0; text-align:center; background:radial-gradient(ellipse closest-side,#fff,#f9faff91 69%,transparent 100%) }
+#evo-portrait .ep-chart { position:relative; width:min(100%,336px); margin:auto; aspect-ratio:336 / 308 }
+#evo-portrait .ep-chart>svg { width:100%; height:100%; display:block }
+#evo-portrait .ep-shape { transform-origin:center; animation:ep-draw .55s cubic-bezier(.18,.68,.2,1) both }
+#evo-portrait .ep-point circle:first-child { opacity:0; transition:opacity .2s }
+#evo-portrait .ep-selected circle:first-child { opacity:1 }
+#evo-portrait .ep-selected circle:last-child { fill:#4428d7; stroke-width:1.7 }
+#evo-portrait .ep-axis {
+  position:absolute; transform:translate(-50%,-50%); flex-direction:column; color:#555a77;
+  border-radius:14px; min-width:54px; min-height:44px; padding:4px 6px; font-size:13px; line-height:1.24;
+  font-weight:520; gap:1px; transition:color .2s, background .2s, box-shadow .2s
+}
+#evo-portrait .ep-axis b { color:#272d52; font-size:15px; font-weight:640 }
+#evo-portrait .ep-axis:hover { background:#ffffffdc }
+#evo-portrait .ep-axis[aria-pressed=true] { background:#fff; color:#5944d0; box-shadow:0 4px 14px #433aa114,0 0 0 1px #9889f25e }
+#evo-portrait .ep-axis[aria-pressed=true] b { color:#543ac9 }
+#evo-portrait :is(.ep-hint,.ep-explain,.ep-count,.ep-instruction) { color:var(--ep-sub); font-size:12px; line-height:1.65 }
+#evo-portrait .ep-hint { margin-top:11px }
+#evo-portrait .ep-detail { min-width:0; overflow-wrap:anywhere; display:flex; flex-direction:column; gap:14px }
+#evo-portrait .ep-tag { display:block; font-size:12px; color:#6452bc; font-weight:550; margin-bottom:5px }
+#evo-portrait .ep-goal { display:block; font-size:19px; font-weight:625; line-height:1.38; letter-spacing:-.025em }
+#evo-portrait .ep-bio { color:#535974; margin-top:7px }
+#evo-portrait .ep-summary { gap:8px; font-size:12px; color:#4a4882; margin-top:11px; flex-wrap:wrap }
+#evo-portrait .ep-summary span { background:#eaeaFA; padding:3px 10px; border-radius:9px }
+#evo-portrait .ep-summary span+span { color:#5643be; background:#e9e3ff }
+#evo-portrait .ep-insight { background:#ffffffc4; border-radius:18px; border:1px solid #fff; padding:15px; box-shadow:0 7px 20px #524b9908 }
+#evo-portrait .ep-stats { justify-content:space-between; gap:6px; flex-wrap:wrap; margin-bottom:6px }
+#evo-portrait .ep-stats b { font-size:14px; color:#4c3ac2; font-weight:600 }
+#evo-portrait .ep-stats span { color:#545b7e; font-size:12px }
+#evo-portrait .ep-insight p { font-size:14px; animation:ep-arrive .22s both }
+#evo-portrait .ep-actions { flex:none; gap:10px; justify-content:flex-end; padding:14px var(--ep-edge) 20px }
+#evo-portrait .ep-actions:empty,#evo-portrait .ep-alert:empty { display:none }
+#evo-portrait .ep-actions button { min-height:46px }
+#evo-portrait .ep-main { background:linear-gradient(117deg,#6b5cde,#5042be); color:white; font-weight:580; border-color:transparent; box-shadow:0 6px 18px #4f42b520 }
+#evo-portrait .ep-main:hover { filter:brightness(1.08) }
+#evo-portrait .ep-alert { color:#90382d; font-size:13px; padding:6px var(--ep-edge); overflow-wrap:anywhere }
+#evo-portrait[aria-busy=true] .ep-alert { color:var(--ep-purple) }
+
+/* Role selection keeps search and filters in view as the roster scrolls. */
+#evo-portrait[data-view=roster] { height:min(715px,94dvh) }
+#evo-portrait[data-view=roster] .ep-body { display:flex; flex-direction:column; flex:1; overflow:hidden }
+#evo-portrait .ep-search,#evo-portrait .ep-goal-field { flex:none; padding:0 14px; border-radius:16px; background:#ffffffda; border:1px solid #6e67ac33; height:46px; font-size:16px; width:100% }
+#evo-portrait .ep-search { gap:9px; color:var(--ep-sub) }
+#evo-portrait .ep-search:focus-within { border-color:#9386f2 }
+#evo-portrait .ep-search input { flex:1; min-width:0; height:100%; color:#1c2044; border:0; background:transparent; padding:0; outline:none }
+#evo-portrait .ep-filters { display:flex; gap:7px; flex:none; overflow:auto; scrollbar-width:none; padding:5px 2px }
+#evo-portrait .ep-filter { font-size:13px; color:#555976; padding:0 11px; border-radius:20px; min-height:36px; margin:4px 0 }
+#evo-portrait .ep-filter[aria-pressed=true] { color:var(--ep-purple); background:#e5e3ff }
+#evo-portrait .ep-count { margin:0 0 6px }
+#evo-portrait .ep-people { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; overflow:auto; scrollbar-width:thin; min-height:0; flex:1; align-content:start; padding:5px 4px 14px }
+#evo-portrait .ep-person { width:100%; text-align:left; justify-content:start; padding:14px; gap:12px; background:#ffffffaf; border:1px solid #fff; border-radius:21px; white-space:normal; min-height:94px }
+#evo-portrait .ep-person:hover { background:white; box-shadow:0 4px 14px #54489e12 }
+#evo-portrait .ep-person[aria-current] { border-color:#8a7de6; color:var(--ep-purple) }
+#evo-portrait .ep-person .ep-avatar { width:44px; height:44px; font-size:18px }
+#evo-portrait .ep-person .ep-muted { margin:3px 0; font-size:12px }
+#evo-portrait .ep-pref { font-size:13px; color:#3a4167; overflow-wrap:anywhere }
+#evo-portrait .ep-empty { grid-column:1 / -1; padding:36px 0; text-align:center; color:var(--ep-sub) }
+/* Dual-source scoring uses keyboard-accessible sliders and typed integer values. */
+#evo-portrait[data-view=edit] { width:min(calc(100vw - 36px),510px) }
+#evo-portrait .ep-first { justify-content:space-between; margin-top:-5px }
+#evo-portrait .ep-label { font-size:14px; font-weight:610 }
+#evo-portrait .ep-reset { color:var(--ep-purple); font-size:13px; padding:0 4px }
+#evo-portrait .ep-tabs { display:flex; background:#dedff497; border-radius:16px; padding:4px; margin:15px 0 10px }
+#evo-portrait .ep-tab { flex:1; border-radius:13px; color:#515775; min-height:38px }
+#evo-portrait .ep-tab[aria-pressed=true] { background:#fff; color:var(--ep-purple); box-shadow:0 2px 7px #4f3e9e19 }
+#evo-portrait .ep-sliders { margin-top:5px }
+#evo-portrait .ep-slider { gap:13px; min-height:48px }
+#evo-portrait .ep-slider label { width:4.1em; flex:none; font-size:14px }
+#evo-portrait .ep-slider input[type=range] {
+  --ep-fill:50%; flex:1; min-width:0; width:100%; margin:0; height:40px; border-radius:20px; cursor:pointer;
+  -webkit-appearance:none; appearance:none; accent-color:#6253ce;
+  background:linear-gradient(90deg,#8a8df2,#644cdd var(--ep-fill),#e0e1f1 var(--ep-fill)) center / 100% 5px no-repeat;
+}
+#evo-portrait .ep-slider input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance:none; width:20px; height:20px; border-radius:50%; border:1px solid #b9b5e2;
+  background:#fff; box-shadow:0 2px 6px #38277d26
+}
+#evo-portrait .ep-slider input[type=range]::-moz-range-track { background:transparent }
+#evo-portrait .ep-slider input[type=number] { width:55px; height:36px; border:1px solid #7778bc36; font-size:16px; text-align:center; background:#fffe; border-radius:10px; padding:0; appearance:textfield }
+#evo-portrait .ep-slider input[type=number]::-webkit-inner-spin-button { -webkit-appearance:none }
+#evo-portrait .ep-slider input[type=number]:invalid { border-color:#b24837 }
+#evo-portrait .ep-result { width:58px; font-size:12px; text-align:right; color:var(--ep-sub); flex:none }
+@keyframes ep-arrive { from { opacity:0; transform:translateY(12px) } to { opacity:1; transform:none } }
+@keyframes ep-draw { from { opacity:0; transform:scale(.57) } to { opacity:1; transform:none } }
+@media (max-width:719px) {
+  #evo-portrait { width:min(calc(100vw - 32px),478px) }
+  #evo-portrait .ep-overview { display:flex; flex-direction:column; gap:13px }
+  #evo-portrait .ep-viz { width:100% }
+  #evo-portrait .ep-detail { width:100%; display:flex; gap:11px }
+  #evo-portrait .ep-insight { order:-1; padding:12px 14px }
+  #evo-portrait .ep-meta { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:6px 10px }
+  #evo-portrait .ep-bio,#evo-portrait .ep-summary { grid-column:1/-1; margin:0 }
+  #evo-portrait .ep-tag { margin:0 }
+  #evo-portrait .ep-goal { font-size:15px }
+  #evo-portrait .ep-bio { font-size:13px }
+  #evo-portrait .ep-hint { margin-top:6px }
+  #evo-portrait .ep-actions { gap:8px }
+  #evo-portrait .ep-actions button { padding:0 15px }
+  #evo-portrait .ep-main { flex:1; min-width:0 }
+  #evo-portrait .ep-people { grid-template-columns:minmax(0,1fr) }
+  #evo-portrait .ep-chart { width:min(100%,300px) }
+}
+@media (max-width:520px) {
+  #evo-portrait,#evo-portrait[data-view=edit] {
+    inset:auto 0 0; max-height:calc(100vh - 20px); max-height:calc(100dvh - 20px - env(safe-area-inset-top));
+    width:100%; margin:0; border-radius:26px 26px 0 0; padding-bottom:env(safe-area-inset-bottom)
+  }
+  #evo-portrait .ep-head { padding-top:12px; padding-bottom:6px }
+  #evo-portrait .ep-head h2 { font-size:19px }
+  #evo-portrait .ep-body { padding-bottom:6px }
+  #evo-portrait .ep-who { gap:10px; margin-bottom:11px }
+  #evo-portrait .ep-avatar { width:43px; height:43px; font-size:18px }
+  #evo-portrait .ep-switch { padding:0 10px }
+  #evo-portrait .ep-switch .ep-icon { width:16px }
+  #evo-portrait .ep-muted { font-size:12px }
+  #evo-portrait .ep-name { font-size:17px }
+  #evo-portrait .ep-slider { gap:9px }
+  #evo-portrait .ep-slider input[type=number] { width:48px }
+  #evo-portrait .ep-actions { padding-top:9px; padding-bottom:13px }
+  #evo-portrait .ep-actions button { padding:0 12px }
+  #evo-portrait .ep-chart { width:min(100%,clamp(264px,35dvh,300px)) }
+  #evo-portrait .ep-axis { font-size:12px; min-width:47px; padding:3px 4px }
+  #evo-portrait .ep-axis b { font-size:14px }
+}
+@media (max-width:350px) {
+  #evo-portrait .ep-slider { gap:6px }
+  #evo-portrait .ep-main .ep-icon,#evo-portrait .ep-switch .ep-icon { display:none }
+  #evo-portrait .ep-actions button { font-size:13px }
+  #evo-portrait .ep-search input { font-size:15px }
+}
+@media (max-height:450px) {
+  #evo-portrait .ep-head { padding-top:3px; padding-bottom:3px }
+  #evo-portrait .ep-actions { padding-top:5px; padding-bottom:6px }
+  #evo-portrait[data-view=roster] .ep-body { overflow:auto }
+  #evo-portrait .ep-people { overflow:visible; flex:none }
+}
+@media (prefers-reduced-motion:reduce) {
+  #evo-portrait[open],#evo-portrait .ep-shape,#evo-portrait .ep-insight p { animation:none }
+}

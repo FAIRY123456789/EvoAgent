@@ -1,0 +1,49 @@
+{
+  "repos": {
+    "badminton-coach-ai": {
+      "reference": "8141ee24",
+      "status": "not_found"
+    },
+    "badminton-web": {
+      "reference": "6c933b41",
+      "status": "not_found"
+    },
+    "badminton-ml": {
+      "reference": "d3ecf6ef",
+      "status": "not_found"
+    },
+    "badminton-video-pipeline": {
+      "reference": "6a1edb25",
+      "status": "not_found"
+    },
+    "badminton-model-hub": {
+      "reference": "c3a35763",
+      "status": "not_found"
+    }
+  },
+  "syntheticSql": [
+    {
+      "fixture": "synthetic",
+      "oldQuery": "missing score",
+      "projection": "primary_score",
+      "nullRetained": true
+    },
+    {
+      "fixture": "synthetic",
+      "oldQuery": "ok",
+      "projection": "score",
+      "nullRetained": true
+    }
+  ],
+  "reportPair": [
+    {
+      "level": "L2",
+      "weak": "footwork"
+    },
+    {
+      "level": "L5",
+      "weak": "power"
+    }
+  ],
+  "upstreamRuntime": "not executed"
+}

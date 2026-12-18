@@ -1,0 +1,8 @@
+{
+  "description": "EvoSmash 训练调整 · 仅开发工具本地演示",
+  "projectname": "evosmash-training-lab",
+  "miniprogramRoot": "./",
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "setting": { "urlCheck": false, "es6": true, "postcss": true, "minified": false }
+}

@@ -1,0 +1,5 @@
+{
+  "project_name":"evosmash",
+  "version":"20261218-r7",
+  "includes":[".env.production.example","gateway/__init__.py","gateway/001_up.sql","gateway/contracts.py","gateway/app.py","gateway/meter.py","gateway/deepseek_demo.py","gateway/token_optimizer.py","gateway/academy.py","gateway/nearby.py","gateway/guide.py","gateway/companion.py","gateway/portrait.js","gateway/portrait.css","gateway/studio.html","gateway/studio.css","gateway/studio.js","gateway/shuttle.svg","fixtures/agent-tasks.json","fixtures/p7.json","lab.py","requirements.txt","deploy/evosmash.service","deploy/evosmash-route.conf","deploy/evosmash-rates.conf","deploy/manage.sh","deploy/check.py","deploy/java.sha256"]
+}

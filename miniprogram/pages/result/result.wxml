@@ -1,0 +1,6 @@
+<view class="screen">
+  <view class="brand">EVOSMASH  /  DEMO</view>
+  <view class="title">测评记录</view>
+  <view class="sheet">暂时没有可核验的服务端测评。你仍可根据已有计划和训练记录调整练习。</view>
+  <button class="primary" bindtap="training">进入训练</button>
+</view>

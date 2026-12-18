@@ -1,0 +1,11 @@
+{
+  "type":"object","additionalProperties":false,"required":["intent","moves","questionCode"],
+  "properties":{
+    "intent":{"enum":["PREVIEW","ADJUST"]},
+    "questionCode":{"enum":["NONE","CLARIFY"]},
+    "moves":{"type":"array","maxItems":8,"items":{
+      "type":"object","additionalProperties":false,"required":["taskId","days"],
+      "properties":{"taskId":{"type":"string"},"days":{"type":"array","items":{"type":"string","format":"date"},"minItems":1,"maxItems":14}}
+    }}
+  }
+}

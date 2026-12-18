@@ -1,0 +1,124 @@
+<view class="screen">
+  <view class="bar">
+    <text class="brand">EVOSMASH  /  DEMO</text>
+    <button class="link" bindtap="switchAccount" disabled="{{busy}}">{{profile==='first'?'切换到已练示例':'切回建单账号'}}</button>
+  </view>
+  <view wx:if="{{!enabled}}" class="sheet">训练调整已关闭</view>
+  <block wx:else>
+    <view wx:if="{{error}}" class="notice">{{error}}<button class="link" bindtap="onShow">刷新计划</button></view>
+    <view wx:if="{{loading}}" class="sub">正在读取你的计划…</view>
+    <view wx:if="{{note}}" class="notice">{{note}}</view>
+    <block wx:if="{{creating || manual}}">
+      <view class="title">{{creating?'从训练库选练习':'手动调整'}}</view>
+      <view class="sheet" wx:if="{{creating}}">
+        <picker range="{{goals}}" value="{{goalIndex}}" bindchange="pickGoal"><view class="row">训练目标<text class="select">{{goals[goalIndex]}}  ›</text></view></picker>
+        <checkbox-group bindchange="pickSkills">
+          <label class="row" wx:for="{{options}}" wx:key="id" wx:if="{{goalIndex===0 || (goalIndex===1 ? index!==0 : index===0)}}">
+            <view>{{item.name}}<view class="sub">{{item.desc}}</view></view>
+            <checkbox value="{{item.id}}" checked color="#007252"/>
+          </label>
+        </checkbox-group>
+        <view class="sub">每项 3 组，每组 20 次。时长含休息和转换。</view>
+      </view>
+      <view wx:else class="sheet">
+        <view class="row" wx:for="{{edits}}" wx:key="id">
+          <text>{{item.name}}</text>
+          <picker range="{{labels}}" value="{{item.target}}" data-group="edits" data-field="target" data-index="{{index}}" bindchange="change">
+            <view class="select">{{labels[item.target]}} ›</view>
+          </picker>
+          <picker wx:if="{{item.target}}" range="{{splits}}" value="{{item.firstGroups}}" data-group="edits" data-field="firstGroups" data-index="{{index}}" bindchange="change">
+            <view class="select">{{splits[item.firstGroups]}} ›</view>
+          </picker>
+        </view>
+        <view class="sub">仅移动未完成整组。已锁定练习留在原位。</view>
+      </view>
+      <view class="sheet">
+        <view class="heading">剩余可用时段</view>
+        <view class="row sub"><text>日期</text><text>分钟</text><text>场地</text><text>搭档</text></view>
+        <view class="row" wx:for="{{windows}}" wx:key="day">
+          <text>{{item.day}}</text>
+          <input type="number" maxlength="3" class="num" value="{{item.minutes}}" data-group="windows" data-index="{{index}}" data-field="minutes" bindinput="change"/>
+          <switch color="#007252" checked="{{item.court}}" data-group="windows" data-index="{{index}}" data-field="court" bindchange="change"/>
+          <switch color="#007252" checked="{{item.partner}}" data-group="windows" data-index="{{index}}" data-field="partner" bindchange="change"/>
+        </view>
+        <view class="row">仅试算，不保存<switch color="#007252" checked="{{preview}}" bindchange="preview"/></view>
+      </view>
+      <button class="primary" loading="{{busy}}" disabled="{{busy}}" bindtap="saveForm">生成草案</button>
+      <button class="quiet" bindtap="cancel">取消</button>
+    </block>
+    <block wx:elif="{{draft}}">
+      <view wx:if="{{agentLabel}}" class="sub">{{agentLabel}}</view>
+      <view class="title">{{draft.proposal.intent==='PREVIEW'?'只读试算':draft.proposal.outcome==='READY'?'确认前再看一眼':draft.proposal.outcome==='PAUSE'?'先暂停训练':draft.proposal.outcome==='ASK'?'还需确认一件事':'原计划未变'}}</view>
+      <view wx:if="{{reason}}" class="notice">{{reason}}</view>
+      <view wx:if="{{draft.proposal.question}}" class="notice">{{draft.proposal.question}}</view>
+      <view wx:if="{{draft.allowAnswer}}" class="actions">
+        <button class="primary" data-value="能" disabled="{{busy}}" bindtap="answer">可以</button>
+        <button class="quiet" data-value="不能" disabled="{{busy}}" bindtap="answer">不可以</button>
+      </view>
+      <view class="sheet" wx:if="{{draft.proposal.outcome!=='PAUSE'}}">
+        <view class="section" wx:for="{{draft.proposal.sections}}" wx:key="label">
+          <text class="label">{{item.label}}</text>
+          <view><view wx:for="{{item.lines}}" wx:for-item="line" wx:key="*this">{{line}}</view></view>
+        </view>
+        <view class="sub">{{draft.proposal.basis}}</view>
+      </view>
+      <view class="sheet" wx:if="{{daily.length}}">
+        <view class="heading">时间核对</view>
+        <view class="row {{item.over?'warn':''}}" wx:for="{{daily}}" wx:key="day">
+          <text>{{item.day}}</text><text>{{item.use}} / {{item.max}}</text>
+        </view>
+      </view>
+      <button wx:if="{{draft.proposal.confirmable}}" class="primary" disabled="{{busy}}" loading="{{busy}}" bindtap="confirm">{{plan?'确认调整':'确认创建'}}</button>
+      <view class="actions">
+        <button class="quiet" disabled="{{busy}}" bindtap="cancel">取消</button>
+        <button class="quiet" disabled="{{busy}}" wx:if="{{draft.proposal.outcome!=='PAUSE'}}" bindtap="edit">手动改</button>
+      </view>
+    </block>
+    <block wx:elif="{{plan}}">
+      <view class="hero">
+        <view class="eyebrow">12 月 17 日  ·  周四  /  已生效 v{{plan.version}}</view>
+        <view class="title">调整这次训练</view>
+        <input value="{{text}}" bindinput="type" maxlength="500" disabled="{{busy}}" placeholder="时间、场地或搭档有变化？" confirm-type="send" bindconfirm="send"/>
+        <scroll-view scroll-x class="chips">
+          <text data-text="今天只剩6分钟，" bindtap="quick">时间缩短</text>
+          <text data-text="今天没场地，" bindtap="quick">没场地</text>
+          <text data-text="搭档先走了，" bindtap="quick">没搭档</text>
+          <text class="bright" data-text="example" bindtap="quick">填入示例</text>
+        </scroll-view>
+        <view wx:if="{{liveMode}}" class="eyebrow">自由输入 · 提交后会将文字和模拟计划发给 DeepSeek，按用量计费。请勿输入个人信息。</view>
+        <view class="actions">
+          <button class="primary lime" disabled="{{busy}}" loading="{{busy}}" bindtap="send">{{busy?'正在试算':'查看调整建议'}}</button>
+          <button class="quiet glass" disabled="{{busy}}" bindtap="edit">手动改</button>
+        </view>
+      </view>
+      <view class="sheet" wx:if="{{agentTasks.length}}">
+        <view class="heading">试试 DeepSeek</view>
+        <view class="sub">点选任务填入上方，再点“查看调整建议”。</view>
+        <button wx:for="{{agentTasks}}" wx:key="id" class="link" bindtap="chooseTask" disabled="{{busy}}" data-index="{{index}}">{{index+1}}　{{item.title}} ›</button>
+      </view>
+      <view class="heading">当前计划</view>
+      <view class="sheet task" wx:for="{{cards}}" wx:key="id">
+        <view class="bar">
+          <view class="heading">{{item.name}} <text wx:if="{{item.locked}}" class="tag">锁定</text></view>
+          <text>{{item.whole}} / {{item.total}} 组</text>
+        </view>
+        <view class="track"><view style="width:{{item.whole*100/item.total}}%"></view></view>
+        <view class="bar">
+          <view class="sub">{{item.dates || '全部完成'}} · {{item.partial?'有记录待核实':item.volume}}</view>
+          <button wx:if="{{item.block}}" class="link" data-block="{{item.block}}" bindtap="practice">{{item.partial?'核对记录':'练一组'}} ›</button>
+        </view>
+      </view>
+    </block>
+    <block wx:elif="{{!loading}}">
+      <view class="hero">
+        <view class="eyebrow">12.17 — 12.30  /  上海时间</view>
+        <view class="title">先定下这周的练习</view>
+        <view>选好练习和可用时段。临时有变，随时调整剩余整组。</view>
+        <button class="primary lime" disabled="{{busy}}" bindtap="edit">从训练库选练习</button>
+      </view>
+      <view class="sheet">想直接看调整效果？点击上方“切换到已练示例”，从高远球已练一组开始。</view>
+    </block>
+    <view wx:if="{{busy}}" class="sub">正在核对可用时间和已完成组数…</view>
+  </block>
+  <view class="foot">仅本地演示 · 固定业务日 · 所有时长与条件均为模拟值</view>
+</view>

@@ -1,0 +1,14 @@
+<view class="screen">
+  <view class="brand">EVOSMASH  /  DEMO</view>
+  <view class="title">记录这一组</view>
+  <view wx:if="{{loading}}" class="sub">正在核对组号…</view>
+  <view wx:if="{{error}}" class="notice">{{error}}<button class="link" bindtap="onShow">刷新</button></view>
+  <view wx:if="{{task}}" class="sheet">
+    <view class="heading">{{name}}</view>
+    <view class="sub">计划 v{{version}} · 本组 {{task.count}}{{task.unit}} · 含休息 {{task.secPerBlock}} 秒</view>
+    <view class="row">实际完成（{{task.unit}}）<input class="num" type="number" value="{{amount}}" bindinput="amount" disabled="{{saved || pending || retry}}"/></view>
+    <view wx:if="{{saved}}" class="notice">{{whole?'本组已同步，完成记录会保留。':'已记录实际量。未满一组，改课前需核实。'}}</view>
+    <button wx:else class="primary" disabled="{{pending || loading}}" loading="{{pending}}" bindtap="record">{{pending?'待同步':retry?'重试同步':'确认已练，记录这一组'}}</button>
+  </view>
+  <button class="quiet" bindtap="back">返回训练</button>
+</view>

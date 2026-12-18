@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f7f8fe">
+<meta name="robots" content="noindex,nofollow">
+<title>羽球宝 · 我的羽球搭子</title>
+<link rel="icon" href="./shuttle.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./studio.css">
+<link rel="stylesheet" href="./portrait.css">
+<script defer src="./portrait.js"></script>
+<script defer src="./studio.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+ <defs>
+  <linearGradient id="signature" x1="0%" y1="0%" x2="85%" y2="100%"><stop stop-color="#8887ff"/><stop offset=".56" stop-color="#6246e5"/><stop offset="1" stop-color="#2447ad"/></linearGradient>
+  <symbol id="brand" viewBox="0 0 40 40"><g fill="url(#signature)">
+   <path d="M7.2 19.2 10.4 5.3Q11 2.4 13.8 3L19 4.2l-7.9 17.2z"/>
+   <path d="m13.5 22.9 9.2-18Q24 2.3 26.5 4l4.4 3.3-14.5 18z"/>
+   <path d="M18.2 27.3 33.6 10l3.1 4q1.5 2.1-.8 3.9l-15.8 12z"/>
+   <path d="M5.7 22.2 17.2 32A7.6 7.6 0 1 1 5.7 22.2Z"/>
+  </g></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="M12 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-5"/><path d="m17.6 3.5-8 8-.6 3.6 3.5-.7 8-8a2.05 2.05 0 0 0-2.9-2.9Z"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+ <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2 20a7 6 0 0 1 14 0M16 5a3.5 3.5 0 0 1 0 6.7m1 3a6 6 0 0 1 5 5.3"/></symbol>
+ <symbol id="coach" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="m8 14-2 7 6-2.5 6 2.5-2-7M9.7 9l1.6 1.5L14.8 7"/></symbol>
+ <symbol id="radar" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Z"/><path d="m12 6 5 4v5l-5 3-4-4-2-5Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="single" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 20a8 6.5 0 0 1 16 0"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4m8-4v4m-8 7h2m4 0h2m-8 3h2"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M15 8V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7a3 3 0 0 0 3 3h2"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M10 3C9 10 8 11 2 12c6 1 7 2 8 9 1-7 2-8 8-9-6-1-7-2-8-9Zm8-1v6m-3-3h6"/></symbol>
+  <symbol id="court" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M12 5v14M3 8h18M3 16h18M7 8v8m10-8v8"/></symbol>
+ </defs>
+</svg>
+<div class="backdrop" aria-hidden="true">
+ <svg viewBox="0 0 1600 980" preserveAspectRatio="xMidYMid slice"><defs>
+  <linearGradient id="arc"><stop stop-color="#a6baff" stop-opacity=".02"/><stop offset=".35" stop-color="#fff"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#cbbdff" stop-opacity=".12"/></linearGradient>
+ </defs><g fill="none" stroke="url(#arc)"><path d="M-200 980Q220 200 1410 380T1880 0" opacity=".5"/><path d="M-150 1040Q150 200 1400 360T1870 0" opacity=".55"/><path d="M-100 1100Q90 200 1390 340T1860 0" opacity=".6"/></g></svg>
+</div>
+<header>
+ <div class="identity"><svg aria-hidden="true"><use href="#brand"/></svg><b>EvoSmash</b><i></i><button id="place" disabled><svg class="icon"><use href="#pin"/></svg><span id="area">模拟片区</span><svg class="icon"><use href="#chev"/></svg></button></div>
+ <nav aria-label="训练">
+  <button id="new" class="round" title="新对话，保留本次训练档案" aria-label="新对话" disabled><svg class="icon"><use href="#edit"/></svg></button>
+  <button id="openPlan" aria-expanded="false" aria-haspopup="dialog" aria-controls="plan" disabled>
+   <svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle id="progress" cx="18" cy="18" r="15" pathLength="100"/><use href="#brand" x="9" y="9" width="18" height="18"/></svg>
+   <span>训练计划<small id="mini"></small></span><svg class="icon chev"><use href="#chev"/></svg>
+  </button>
+  <button id="me" title="切换球友或查看八维画像" aria-label="球友画像与角色切换" disabled>我</button>
+ </nav>
+</header>
+<main>
+ <section id="welcome">
+  <div class="hero" aria-hidden="true">
+   <div class="shadow"></div>
+   <img width="170" height="170" src="./shuttle.svg" alt="">
+   <svg class="glint one"><use href="#spark"/></svg><svg class="glint two"><use href="#spark"/></svg>
+  </div>
+  <h1><b id="greeting">今天，想</b><span>怎么练？</span></h1>
+  <div id="intro"><button id="portrait" disabled><svg class="icon"><use href="#radar"/></svg><span id="profileLabel">我的八维画像</span><svg class="icon"><use href="#chev"/></svg></button></div>
+ </section>
+ <section id="thread" aria-label="训练对话" aria-live="polite" hidden></section>
+ <div id="dock">
+  <form id="compose">
+   <textarea id="sentence" placeholder="想练什么？也可以问我附近有什么球局…" aria-label="输入你的羽球需求" rows="2" maxlength="500" autocomplete="off" required></textarea>
+   <div class="tools">
+    <span class="model"><svg class="icon"><use href="#spark"/></svg>DeepSeek Flash</span>
+    <button type="button" id="generate" disabled><svg class="icon"><use href="#calendar"/></svg>定制一周计划</button>
+    <span class="spacer"></span>
+    <small id="counter"></small>
+    <button id="send" disabled type="submit" aria-label="发送" title="发送 · Enter"><svg class="icon"><use href="#up"/></svg></button>
+   </div>
+  </form>
+  <div id="suggestions">
+   <button data-prompt="今天临时有事，帮我把训练改到明天晚上，顺便看看附近哪些场地有空。"><svg class="icon"><use href="#calendar"/></svg>今天有事，明天练</button>
+   <button data-prompt="今天想单练，结合我的视频测评帮我安排 45 分钟。"><svg class="icon"><use href="#single"/></svg>今天想单练</button>
+   <button data-prompt="周末想找水平相近的搭子，离我近一点，人均不超过 50 元。"><svg class="icon"><use href="#people"/></svg>周末找搭子</button>
+  </div>
+  <div id="explore" aria-label="附近服务">
+   <button data-kind="venue"><svg class="icon"><use href="#court"/></svg>找球馆</button>
+   <button data-kind="partner"><svg class="icon"><use href="#people"/></svg>找搭子</button>
+   <button data-kind="coach"><svg class="icon"><use href="#coach"/></svg>找教练</button>
+   <button data-kind="event"><svg class="icon"><use href="#calendar"/></svg>看活动</button>
+  </div>
+  <p id="notice" role="status"></p>
+ </div>
+</main>
+<dialog id="location" aria-label="选择附近位置"><section class="sheet">
+ <div class="planHead"><h2>从哪里出发？</h2><button class="round" id="closePlace" aria-label="关闭位置"><svg class="icon"><use href="#close"/></svg></button></div>
+ <p class="note">模拟球馆位于深圳南山。选一个片区，或授权使用当前位置。设备坐标在浏览器取整到小数点后两位，发送给本次演示服务估算直线距离，不发给模型。</p>
+ <div id="areas"></div><p id="locStatus" role="status"></p>
+</section></dialog>
+<dialog id="plan" aria-labelledby="planTitle">
+ <div class="sheet">
+  <div class="planHead"><h2 id="planTitle">训练计划</h2><button class="round" aria-label="关闭训练计划" id="closePlan"><svg class="icon"><use href="#close"/></svg></button></div>
+  <div class="planHero">
+   <div><small id="date"></small><strong id="duration"></strong><span id="summary"></span></div>
+   <svg class="illustration" viewBox="0 0 148 98" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="1.3" fill="none"><rect x="4" y="7" width="140" height="84" rx="2"/><path d="M74 7v84M4 14h140M4 84h140M16 7v84M132 7v84M54 7v84M94 7v84M16 49h38M94 49h38"/><path stroke-width="2.8" d="M74 4v90"/></g>
+    <g class="rally"><path d="M37 64 Q74 5 117 29" stroke="#fff" opacity=".85" stroke-width="2" stroke-dasharray="3 4" fill="none"/><circle cx="37" cy="64" r="5" fill="#fff"/><circle class="flight" cx="37" cy="64" r="5" fill="#fff"/></g>
+   </svg>
+  </div>
+  <div id="days"></div>
+  <div class="legend">仅保存到当前模拟会话。所有约练和费用均为模拟，不会对外预约、发消息或扣款。</div>
+ </div>
+</dialog>
+<dialog id="join" aria-labelledby="joinTitle">
+ <form id="login">
+  <img src="./shuttle.svg" width="86" height="86" alt="">
+  <h2 id="joinTitle">羽球宝团队体验</h2>
+  <p>输入团队体验码，开启你的模拟训练。</p>
+  <input id="invite" name="invite" maxlength="40" required placeholder="体验码" aria-label="体验码" spellcheck="false" autocomplete="off" autocapitalize="characters">
+  <div id="joinWarning" role="alert"></div>
+  <button type="submit" class="primary" id="joinNow">进入训练</button>
+ </form>
+</dialog>
+</body>
+</html>

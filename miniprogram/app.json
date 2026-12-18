@@ -1,0 +1,17 @@
+{
+  "pages": ["pages/training/training", "pages/result/result", "pages/practice/practice"],
+  "window": {
+    "navigationBarTitleText": "羽球宝  ·  训练",
+    "navigationBarBackgroundColor": "#F4F6F2",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F4F6F2"
+  },
+  "tabBar": {
+    "color": "#64746D", "selectedColor": "#00684F", "backgroundColor": "#FFFFFF", "borderStyle": "white",
+    "list": [
+      {"pagePath": "pages/training/training", "text": "训练"},
+      {"pagePath": "pages/result/result", "text": "测评"}
+    ]
+  },
+  "style": "v2"
+}

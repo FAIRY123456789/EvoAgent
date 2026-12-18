@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>EvoSmash · 调整这次训练</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3ed;color:#123c34;font:16px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{width:min(1040px,92%);margin:4vh auto}
+header,.row,.status{display:flex;gap:16px;align-items:center;justify-content:space-between}
+header{padding:12px 0 25px;font-size:14px}
+header strong{font:bold italic 23px Arial;letter-spacing:1px}
+header span,.small{font-size:13px;color:#48675d}
+.hero{background:#0c4337;color:white;padding:30px 38px 35px;border-radius:25px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:5%;top:0;width:23%;height:100%;border-inline:2px solid #557a6b;background:linear-gradient(90deg,transparent 49.6%,#557a6b 49.6% 50.4%,transparent 50.4%),linear-gradient(transparent 14%,#557a6b 14% 15%,transparent 15% 45%,#a8d29c 45% 46%,transparent 46% 71%,#557a6b 71% 72%,transparent 72% 92%,#557a6b 92% 93%,transparent 93%)}
+h1{font-size:clamp(28px,4vw,42px);letter-spacing:1px;line-height:1.3;margin:9px 0}
+.hero span{color:#d4f89c;font-weight:bold;font-size:14px}.hero p{margin:0;color:#d4e9df}
+.grid{display:grid;grid-template-columns:31% 1fr;gap:20px;margin:22px 0}
+aside,article{background:white;border-radius:22px;padding:25px}
+button{display:block;width:100%;text-align:left;border:1px solid #dde6de;border-radius:14px;background:white;color:#204b3f;cursor:pointer;padding:17px;margin:11px 0;font:inherit;font-weight:bold}
+button span{display:block;font:600 13px Arial;margin-bottom:6px;color:#557867}
+button[aria-pressed=true]{border-color:#badf91;background:#ddf5bd;color:#103f32}
+button:hover{border-color:#6e9672}
+h2{font-size:20px;margin:0 0 16px}
+h3{margin:22px 0 8px;font-size:16px}
+blockquote{border-left:4px solid #78b383;margin:0 0 20px;padding:3px 0 3px 16px;font-size:18px;font-weight:600}
+.status{border-radius:12px;background:#eff6ee;padding:14px 18px;flex-wrap:wrap}
+#date{font-size:21px;line-height:1.35}
+.tag{font-size:13px;color:#126246}
+.row{border-bottom:1px solid #e0e8df;padding:10px 0;font-size:15px}
+.row strong{font-weight:600;text-align:right}
+#detail{margin:14px 0 18px}
+#steps{color:#0c6749;font-size:15px}
+footer{font-size:13px;color:#516a61;padding:0 4px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}.hero:after{display:none}.hero,article,aside{padding:20px}.hero p{font-size:14px}button{margin:7px 0;padding:12px}button span{display:inline;margin-right:9px}header strong{font-size:17px}.row{font-size:14px}}
+</style>
+<main>
+<header><strong>EVOSMASH</strong><span>羽球宝　/　DeepSeek 真实调用回放</span></header>
+<div class="hero"><span>训练日　12 月 17 日 · 周四</span><h1>调整这次训练</h1><p>高远球已练 1 组，还剩 2 组。周六有 10 分钟锁定练习。</p></div>
+<div class="grid">
+<aside>
+<h2>选一个情境</h2>
+<div id="tasks"></div>
+<p class="small">每次都从演示计划 v3 开始。切换只读取本地结果，不消耗 API 额度。</p>
+</aside>
+<article aria-live="polite">
+<blockquote id="text"></blockquote>
+<div class="status"><strong id="date"></strong><span class="tag" id="intent"></span></div>
+<p id="detail"></p>
+<div class="row"><span>已完成</span><strong>正手高远球 1 组 · 20 次</strong></div>
+<div class="row"><span>周五 12.18</span><strong>后退步法 3 组 · 9 分钟</strong></div>
+<div class="row"><span>周六 12.19</span><strong id="sat"></strong></div>
+<div class="row"><span>周一 12.21</span><strong id="mon"></strong></div>
+<h3>Agent 实际使用的工具</h3>
+<div id="steps"></div>
+<div class="small" id="metrics"></div>
+</article>
+</div>
+<footer>2026.12.17　·　模拟数据，三次均未确认写入。首次调试曾触发范围保护，此处展示修正后的三次运行。要重新调用，请打开同目录的 EvoSmash.cmd。</footer>
+</main>
+<script>
+const records=[{"id":"balance","title":"两项里挑一项","text":"高远球和后退步法二选一挪到下周一，优先挪需要搭档的练习，另一项不变。","day":"2026-12-21","readonly":false,"ms":4038,"tools":["readProgress","previewChange"],"tok":3371},{"id":"backup","title":"周六不够再换日期","text":"今天没打完的高远球留到周六补，周六只有17分钟，放不下就挪到下周一。","day":"2026-12-21","readonly":false,"ms":1316,"tools":["readProgress","readPlan","previewChange"],"tok":3771},{"id":"preview","title":"只问时间够不够","text":"如果把剩余的高远球都放到周六，原来的练习不动，时间够不够？","day":"2026-12-19","readonly":true,"ms":1149,"tools":["readPlan","readProgress","previewChange"],"tok":3774}]
+const byId=id=>document.getElementById(id)
+const tools={readPlan:'查看计划',readProgress:'核实已练组数',previewChange:'试算剩余时间'}
+const reasons={
+ balance:'只有正手高远球需要搭档。下周一有搭档，10 分钟里安排两组需要 8 分钟，仍余 2 分钟。',
+ backup:'周六只有 17 分钟。扣除锁定的 10 分钟后，还差 1 分钟。你允许使用下周一，两组可以一起移过去。',
+ preview:'周六可用 18 分钟。锁定练习占 10 分钟，高远球两组占 8 分钟，刚好够。此次只询问可行性。'
+}
+function choose(n){
+ const r=records[n],sat=r.day==='2026-12-19'
+ Array.from(byId('tasks').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))
+ byId('text').textContent='“'+r.text+'”'
+ byId('date').textContent=sat?'周六能放下，刚好 18 分钟':'建议下周一补 2 组高远球'
+ byId('intent').textContent=r.readonly?'只读试算 · 不可确认':'调整建议 · 尚未确认'
+ byId('detail').textContent=reasons[r.id]
+ byId('sat').textContent='上网步法 10 分钟'+(sat?' ＋ 高远球 8 分钟':' · 保持锁定')
+ byId('mon').textContent=sat?'无新增练习':'正手高远球 2 组 · 8 分钟'
+ byId('steps').textContent=r.tools.map(t=>tools[t]).join('　→　')
+ byId('metrics').textContent='DeepSeek Flash　·　'+(r.ms/1000).toFixed(2)+' 秒　·　'+r.tok+' tokens　·　未回退'
+}
+records.forEach((r,i)=>{
+ const b=document.createElement('button'),k=document.createElement('span')
+ k.textContent='0'+(i+1)
+ b.append(k,r.title);b.onclick=()=>choose(i);byId('tasks').appendChild(b)
+})
+choose(0)
+</script>
+</html>

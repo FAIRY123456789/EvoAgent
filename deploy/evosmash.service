@@ -1,0 +1,30 @@
+[Unit]
+Description=EvoSmash team training preview
+After=network.target
+
+[Service]
+Type=simple
+User=evosmash
+Group=evosmash
+WorkingDirectory=/opt/evosmash/current
+EnvironmentFile=/opt/evosmash/current/.env.production.example
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/evosmash/venv/bin/python -X utf8 lab.py serve --built --deepseek --company --port 18170
+Restart=on-failure
+RestartSec=6
+TimeoutStopSec=30
+KillMode=mixed
+UMask=0077
+MemoryMax=450M
+CPUQuota=125%
+TasksMax=100
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=/opt/evosmash/shared/state
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+[Install]
+WantedBy=multi-user.target
